@@ -1,0 +1,124 @@
+package com.placementsQ;
+
+import java.util.Scanner;
+
+class Vehicle {
+
+	String name;
+	long num;
+	String type;
+
+	public Vehicle(String name, long num, String type) {
+
+		this.name = name;
+		this.num = num;
+		this.type = type;
+	}
+
+}
+
+class ServiceVehicle extends Vehicle {
+
+	String centerName;
+	String serviceCategory;
+
+	public ServiceVehicle(String name, long num, String type, String centerName, String serviceCategory) {
+		super(name, num, type);
+		this.centerName = centerName;
+		this.serviceCategory = serviceCategory;
+
+		System.out.println("vehicle profile has been created");
+	}
+
+	public void updateServiceCenterName(String newCenterName) {
+
+		if (newCenterName.equals(null) && newCenterName.equals("")) {
+			System.out.println("Please enter valid center Name.....");
+		} else {
+			this.centerName = newCenterName;
+			System.out.println("New Center Name Updated....");
+		}
+
+	}
+
+	public void updateServiceCategory(String newcategory) {
+		if (newcategory.equals(null) && newcategory.equals("")) {
+			System.out.println("ENter valid category Name...");
+		} else {
+			this.serviceCategory = newcategory;
+			System.out.println("Category Upadted....");
+		}
+	}
+
+	public void profileDetaile() {
+		System.out.println("Vehicle OwenerName : " + this.name);
+		System.out.println("Vehicle num : " + this.num);
+		System.out.println("Vehicle type : " + this.type);
+		System.out.println("Vehicle serviceCenter Name: " + this.centerName);
+		System.out.println("Vehicle category : " + this.serviceCategory);
+	}
+
+}
+
+public class VehicleMain {
+
+	public static void main(String[] args) {
+
+		Scanner sc = new Scanner(System.in);
+
+		System.out.println("Enter Owener name : ");
+		String name = sc.nextLine();
+
+		System.out.println("ENter vehicle Num : ");
+		long num = sc.nextLong();
+		sc.nextLine();
+
+		System.out.println("ENter vehicle Type : ");
+		String type = sc.nextLine();
+
+		System.out.println("ENter Service Center Name : ");
+		String centerName = sc.nextLine();
+
+		System.out.println("Enter service Category : ");
+		String category = sc.nextLine();
+
+		ServiceVehicle service = new ServiceVehicle(name, num, type, centerName, category);
+
+		int choice = 0;
+		boolean status = true;
+
+		while (status) {
+			System.out.println("" + "1.Update Service Category\r\n" + "2. Update Service Center Name\r\n"
+					+ "3. View Vehicle Profile Details\r\n" + "4. Exit the program\r\n" + "");
+			choice = sc.nextInt();
+			sc.nextLine();
+
+			switch (choice) {
+			case 1:
+				System.out.println("ENter new Catgeory : ");
+				String categ = sc.nextLine();
+				service.updateServiceCategory(categ);
+				break;
+			case 2:
+				System.out.println("ENter service center Name  : ");
+				String centernam = sc.nextLine();
+				service.updateServiceCenterName(centernam);
+				break;
+
+			case 3:
+				service.profileDetaile();
+				break;
+			case 4:
+				System.out.println("Thank you !");
+				status = false;
+				break;
+
+			default:System.out.println("invalid option....");
+				break;
+			}
+		}
+
+		sc.close();
+	}
+
+}
