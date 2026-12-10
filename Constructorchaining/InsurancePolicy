@@ -1,0 +1,157 @@
+
+package com.placementsQ;
+
+import java.util.Scanner;
+
+class InsurancePolicy {
+
+    String customerName;
+    String policyType;
+    long policyAmount;
+    long approvedAmount;
+    String policyStatus;
+
+ 
+    public InsurancePolicy(String customerName, String policyType, long policyAmount) {
+
+        this(customerName, policyType, policyAmount, 0, "Pending");
+
+    }
+
+    public InsurancePolicy(String customerName, String policyType,
+                           long policyAmount, long approvedAmount,
+                           String policyStatus) {
+
+        this.customerName = customerName;
+        this.policyType = policyType;
+        this.policyAmount = policyAmount;
+        this.approvedAmount = approvedAmount;
+        this.policyStatus = policyStatus;
+
+        System.out.println("Policy Profile Created");
+    }
+
+    public void updateApprovedAmount(long updAmount) {
+
+        if (updAmount <= 0 || updAmount > policyAmount) {
+
+            System.out.println("Please enter a valid approved amount");
+
+        } else {
+
+            this.approvedAmount = updAmount;
+
+            System.out.println("Updated Approved Amount: " + updAmount);
+        }
+    }
+
+    public void changePolicyStatus(String newStatus) {
+
+        if (newStatus == null || newStatus.equals("")) {
+
+            System.out.println("Enter valid status");
+
+        } else {
+
+            this.policyStatus = newStatus;
+
+            System.out.println("Changed Policy Status: " + newStatus);
+        }
+    }
+
+    public void viewPolicySummary() {
+
+        System.out.println("\nPolicy Summary");
+
+        System.out.println("Customer: " + this.customerName);
+        System.out.println("Policy Type: " + this.policyType);
+        System.out.println("Policy Amount: " + this.policyAmount + ".0");
+        System.out.println("Approved Amount: " + this.approvedAmount + ".0");
+        System.out.println("Policy Status: " + this.policyStatus);
+    }
+}
+
+public class InsuranceMain {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter Customer Name:");
+        String customerName = sc.nextLine();
+
+        System.out.println("Enter Policy Type:");
+        String policyType = sc.nextLine();
+
+        System.out.println("Enter Policy Amount:");
+        long policyAmount = sc.nextLong();
+        sc.nextLine();
+
+        while (policyAmount <= 0) {
+
+            System.out.println("Enter a valid Policy Amount:");
+            policyAmount = sc.nextLong();
+            sc.nextLine();
+        }
+
+        InsurancePolicy ip = new InsurancePolicy(
+                customerName,
+                policyType,
+                policyAmount
+        );
+
+        int choice;
+        boolean status = true;
+
+        while (status) {
+
+            System.out.println("\n--- Menu ---");
+            System.out.println("1. Update Approved Amount");
+            System.out.println("2. Change Policy Status");
+            System.out.println("3. View Policy Summary");
+            System.out.println("4. Exit");
+
+            System.out.println("Enter choice:");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1 -> {
+
+                    System.out.println("Enter updated approved amount:");
+                    long amt = sc.nextLong();
+                    sc.nextLine();
+
+                    ip.updateApprovedAmount(amt);
+                }
+
+                case 2 -> {
+
+                    System.out.println("Enter Policy Status:");
+                    String str = sc.nextLine();
+
+                    ip.changePolicyStatus(str);
+                }
+
+                case 3 -> {
+
+                    ip.viewPolicySummary();
+                }
+
+                case 4 -> {
+
+                    System.out.println("Thank you!!!");
+                    status = false;
+                }
+
+                default -> {
+
+                    System.out.println("Enter Valid Option");
+                }
+            }
+        }
+
+        sc.close();
+    }
+}
