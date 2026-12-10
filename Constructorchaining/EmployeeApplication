@@ -1,0 +1,169 @@
+
+package com.placementsQ;
+
+import java.util.*;
+
+class SalesEmployee {
+
+    String empName;
+    int empId;
+
+    public SalesEmployee(String empName, int empId) {
+
+        this.empName = empName;
+        this.empId = empId;
+    }
+}
+
+class PerformanceEmployee extends SalesEmployee {
+
+    double[] list;
+    double totalSales;
+    double averageSales;
+    String grade;
+
+    public PerformanceEmployee(String empName, int empId,
+            double[] list, double totalSales,
+            double averageSales, String grade) {
+
+        super(empName, empId);
+
+        this.list = list;
+        this.totalSales = totalSales;
+        this.averageSales = averageSales;
+        this.grade = grade;
+
+        System.out.println("Profile has been created!");
+    }
+    
+    public void addSales(double amount) {
+
+        if (amount <= 0) {
+
+            System.out.println("Enter valid sales amount");
+
+        } else {
+
+            for (int i = 0; i < list.length; i++) {
+
+                if (list[i] == 0) {
+
+                    list[i] = amount;
+
+                    System.out.println("Sales added successfully");
+                    return;
+                }
+            }
+
+            System.out.println("Sales entries are full");
+        }
+    }
+    
+    public void recalculateResult() {
+
+        totalSales = 0;
+        int entries = 0;
+
+        for (int i = 0; i < list.length; i++) {
+
+            if (list[i] > 0) {
+
+                totalSales = totalSales + list[i];
+                entries++;
+            }
+        }
+
+        if (entries == 0) {
+            System.out.println("No sales entries available");
+            return;
+        }
+
+        averageSales = totalSales / entries;
+
+        if (averageSales >= 10000) {
+            grade = "Good";
+        }
+        else if (averageSales >= 5000) {
+            grade = "Average";
+        }
+        else {
+            grade = "Poor";
+        }
+
+        System.out.println("Performance Result Recalculated");
+    }
+    
+    public void viewSummary() {
+
+        System.out.println("\nPerformance Summary");
+
+        System.out.println("Employee: " + this.empName);
+        System.out.println("Employee ID: " + this.empId);
+        System.out.println("Total Sales: " + this.totalSales);
+        System.out.println("Average Sales: " + this.averageSales);
+        System.out.println("Performance Grade: " + this.grade);
+    }
+}
+
+public class Employee {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter employee Name:");
+        String empName = sc.nextLine();
+
+        System.out.println("Enter Employee Id:");
+        int empId = sc.nextInt();
+
+        double[] list = new double[100];
+        double totalSales = 0;
+        double averageSales = 0;
+        String grade = "Not Calculated";
+
+        PerformanceEmployee pe = new PerformanceEmployee(
+                empName, empId, list, totalSales, averageSales, grade
+        );
+        
+        int choice=0;
+        boolean status=true;
+       
+        while(status) {
+        System.out.println("-----Menu-----");
+        System.out.println("1. Add Sales");
+        System.out.println("2. Recalculate Result");
+        System.out.println("3. View Summary");
+        System.out.println("4. Exit");
+        
+        System.out.println("Enter choice");
+        choice=sc.nextInt();
+        
+   
+        
+        switch(choice) {
+        
+        case 1->{
+        	System.out.println("Enter sales amount");
+        	double amt=sc.nextDouble();
+        	pe.addSales(amt);
+        }
+        case 2->{
+        	pe.recalculateResult();
+        }
+        case 3->{
+        	pe.viewSummary();
+        }
+        case 4->{
+        	System.out.println("Thank you!");
+        	status=false;
+        }
+        default->{
+        	System.out.println("Enter valid Ooption!");
+        }
+        
+        }
+        }
+        sc.close();
+    }
+}
