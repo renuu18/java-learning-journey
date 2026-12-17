@@ -1,0 +1,135 @@
+
+package com.solving;
+
+import java.util.Scanner;
+
+public class Xox {
+
+    static char[][] arr = new char[3][3];
+    static char currentPlayer = 'X';
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Initialize the board
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                arr[i][j] = ' ';
+            }
+        }
+
+        int moves = 0;
+
+        while (moves < 9) {
+
+            displayBoard();
+
+            System.out.println("Player " + currentPlayer + " turn");
+
+            System.out.println("Enter row (0-2):");
+            int row = sc.nextInt();
+
+            System.out.println("Enter column (0-2):");
+            int col = sc.nextInt();
+
+            if (!isValid(row, col)) {
+                System.out.println("Invalid position! Try again.");
+                continue;
+            }
+
+            arr[row][col] = currentPlayer;
+            moves++;
+
+            if (isWinner()) {
+                displayBoard();
+                System.out.println("Player " + currentPlayer + " wins!");
+                return;
+            }
+
+            if (moves == 9) {
+                break;
+            }
+
+            // Switch player
+            if (currentPlayer == 'X') {
+                currentPlayer = 'O';
+            } else {
+                currentPlayer = 'X';
+            }
+        }
+
+        displayBoard();
+        System.out.println("Match Draw!");
+
+        sc.close();
+    }
+
+    static void displayBoard() {
+
+        for (int i = 0; i < 3; i++) {
+
+            System.out.println("-------------------");
+
+            for (int j = 0; j < 3; j++) {
+                System.out.print(" |   " + arr[i][j]);
+            }
+
+            System.out.println(" |");
+        }
+
+        System.out.println("-------------------");
+    }
+
+    static boolean isValid(int row, int col) {
+
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
+
+        if (arr[row][col] != ' ') {
+            return false;
+        }
+
+        return true;
+    }
+
+    static boolean isWinner() {
+
+        // Check rows
+        for (int i = 0; i < 3; i++) {
+
+            if (arr[i][0] == currentPlayer &&
+                arr[i][1] == currentPlayer &&
+                arr[i][2] == currentPlayer) {
+                return true;
+            }
+        }
+
+        // Check columns
+        for (int i = 0; i < 3; i++) {
+
+            if (arr[0][i] == currentPlayer &&
+                arr[1][i] == currentPlayer &&
+                arr[2][i] == currentPlayer) {
+                return true;
+            }
+        }
+
+        // Check diagonal
+        if (arr[0][0] == currentPlayer &&
+            arr[1][1] == currentPlayer &&
+            arr[2][2] == currentPlayer) {
+            return true;
+        }
+
+        // Check opposite diagonal
+        if (arr[0][2] == currentPlayer &&
+            arr[1][1] == currentPlayer &&
+            arr[2][0] == currentPlayer) {
+            return true;
+        }
+
+        return false;
+    }
+}
