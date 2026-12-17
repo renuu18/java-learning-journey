@@ -1,0 +1,40 @@
+
+package com.solving;
+
+public class RowSum {
+
+    public static void main(String[] args) {
+
+        int[][] arr = {
+            {6, 7, 4},
+            {9, 8, 4},
+            {3, 4, 1}
+        };
+
+        // Reverse each row
+        for (int[] a1 : arr) {
+            int left = 0;
+            int right = a1.length - 1;
+
+            while (left < right) {
+                int temp = a1[left];
+                a1[left] = a1[right];
+                a1[right] = temp;
+
+                left++;
+                right--;
+            }
+        }
+
+        // Calculate sum of each row
+        for (int[] a1 : arr) {
+            int sum = 0;
+
+            for (int a : a1) {
+                sum += a;
+            }
+
+            System.out.println("Row sum: " + sum);
+        }
+    }
+}
