@@ -1,0 +1,81 @@
+package com.oops;
+
+import java.util.Scanner;
+
+class Vehicle{
+	String model;
+	String make;
+	long year;
+	
+	public Vehicle(String model,String make,long year){
+		this.model=model;
+		this.make=make;
+		this.year=year;
+	}
+	
+	public void displayInfo() {
+		System.out.println(model + " "+ make + " " + year);
+	}
+}
+
+class Car extends Vehicle{
+	int numberOFDoors;
+	
+	Car(String model,String make,long year,int numberOFDoors){
+		super(model,make,year);
+		this.numberOFDoors=numberOFDoors;
+	}
+	
+	void displayCarInfo() {
+        System.out.println("Number of Doors: " + numberOFDoors);
+    }
+}
+
+class Truck extends Vehicle{
+	
+	int cargoCapacity;
+
+    Truck(String make, String model, int year, int cargoCapacity) {
+        super(make, model, year);
+        this.cargoCapacity = cargoCapacity;
+    }
+
+    void displayTruckInfo() {
+        System.out.println("Cargo Capacity: " + cargoCapacity + " kg");
+    }
+
+}
+
+class MotorCycle extends Vehicle{
+	
+	boolean hasSidecar;
+
+    MotorCycle(String make, String model, int year, boolean hasSidecar) {
+        super(make, model, year);
+        this.hasSidecar = hasSidecar;
+    }
+
+    void displayMotorcycleInfo() {
+        System.out.println("Has Sidecar: " + hasSidecar);
+    }
+    
+}
+
+public class InheritanceTask {
+
+	public static void main(String[] args) {
+		
+		 Vehicle car = new Car("Toyota", "Corolla", 2022, 4);
+		 car.displayInfo();
+	     ((Car) car).displayCarInfo();
+	     
+	     Vehicle truck=new Truck("Corolla","Toyota",2022,1000);
+	     truck.displayInfo();
+	     ((Truck)truck).displayTruckInfo();
+	     
+	     Vehicle mc=new MotorCycle("Corolla","Toyota",2022,true);
+	     mc.displayInfo();
+	     ((MotorCycle)mc).displayMotorcycleInfo();
+	}
+
+}
