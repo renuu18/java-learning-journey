@@ -11,23 +11,50 @@ public class RowSum {
             {3, 4, 1}
         };
 
-        // Reverse each row
+        // For reversing row
+
+        /*
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = arr.length - 1; j >= 0; j--) {
+                System.out.print(arr[i][j] + " ");
+            }
+            System.out.println();
+        }
+        */
+
+        // Reverse each row using enhanced for loop
+
         for (int[] a1 : arr) {
+
             int left = 0;
-            int right = a1.length - 1;
+            int right = arr[0].length - 1;
 
             while (left < right) {
-                int temp = a1[left];
-                a1[left] = a1[right];
-                a1[right] = temp;
+
+                int temp = a1[right];
+                a1[right] = a1[left];
+                a1[left] = temp;
 
                 left++;
                 right--;
             }
         }
 
-        // Calculate sum of each row
+        // For printing reversed array
+
+        /*
         for (int[] a1 : arr) {
+            for (int a : a1) {
+                System.out.print(a + " ");
+            }
+            System.out.println(" ");
+        }
+        */
+
+        // Calculate sum of each row
+
+        for (int[] a1 : arr) {
+
             int sum = 0;
 
             for (int a : a1) {
