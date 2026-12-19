@@ -1,0 +1,19 @@
+package com.Task;
+
+public class Digits {
+
+	public static void main(String[] args) {
+		String str="abc12de34f5";
+		int sum=0;
+		for(int i=0;i<=str.length()-1;i++) {
+			int digits=0;
+			if(Character.isDigit(str.charAt(i))) {
+				int n=Character.getNumericValue(str.charAt(i));
+				sum=sum+n;
+				digits++;
+			}
+		}
+		System.out.println(sum);
+	}
+
+}
