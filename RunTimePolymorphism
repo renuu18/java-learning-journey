@@ -1,0 +1,146 @@
+
+package com.oops;
+
+// ==================================================
+// Q1. Method Overriding using Vehicle and Car
+// ==================================================
+
+// Create a Vehicle class with a start() method.
+// Create a Car class that extends Vehicle and
+// overrides the start() method using @Override.
+
+class Vehiclle {
+
+    public void start() {
+        System.out.println("Vehicle Started");
+    }
+}
+
+class Caar extends Vehiclle {
+
+    @Override
+    public void start() {
+        System.out.println("Started");
+    }
+}
+
+
+// ==================================================
+// Q2. Method Overriding with Access Modifiers
+// ==================================================
+
+// Create a Person class with a protected display()
+// method. Create a Student class that extends Person
+// and overrides display() with public access.
+
+class Person {
+
+    protected void display() {
+        System.out.println("Iam a Person");
+    }
+}
+
+class Student extends Person {
+
+    public void display() {
+        System.out.println("Iam a Student");
+    }
+}
+
+
+// ==================================================
+// Q3. Method Hiding using Static Methods
+// ==================================================
+
+// Create a Parent class with a static print() method.
+// Create a Child class that defines its own static
+// print() method.
+
+class Parent {
+
+    public static void print() {
+        System.out.println("Parent");
+    }
+}
+
+class Child extends Parent {
+
+    public static void print() {
+        System.out.println("Child");
+    }
+}
+
+
+// ==================================================
+// Q4. Runtime Polymorphism using Shape
+// ==================================================
+
+// Create a Shape class with a draw() method.
+// Create Circle and Square subclasses that override
+// draw(). Store their objects in Shape references
+// and call the draw() method.
+
+class Shape {
+
+    public void draw() {
+        System.out.println("Drawing Shape");
+    }
+}
+
+class Circle extends Shape {
+
+    @Override
+    public void draw() {
+        System.out.println("Circle");
+    }
+}
+
+class Square extends Shape {
+
+    @Override
+    public void draw() {
+        System.out.println("Square");
+    }
+}
+
+
+// ==================================================
+// Main Class
+// ==================================================
+
+public class RTPolymorphism {
+
+    public static void main(String[] args) {
+
+        // Q1: Vehicle and Car
+        Vehiclle v = new Vehiclle();
+        v.start();
+
+        Caar c = new Caar();
+        c.start();
+
+
+        // Q2: Person and Student
+        Person p = new Person();
+        p.display();
+
+        Student s = new Student();
+        s.display();
+
+
+        // Q3: Parent and Child
+        Parent p1 = new Parent();
+        p1.print();
+
+        Child c1 = new Child();
+        c1.print();
+
+
+        // Q4: Shape, Circle and Square
+        Shape s1 = new Circle();
+        Shape s2 = new Square();
+
+        s1.draw();
+        s2.draw();
+    }
+}
