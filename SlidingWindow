@@ -1,0 +1,32 @@
+package com.solving;
+
+public class SlideBF {
+
+	public static void main(String[] args) {
+		int[] arr= {2,4,1,5,7,1};
+		int k=3;
+
+    //BruteForce Method
+    int maxSum=0;
+		for(int i=0;i<arr.length-k;i++) {
+			int sum=0;
+			for(int j=i;j<i+k;j++) {
+				sum=sum+arr[j];
+			}
+			maxSum=Math.max(maxSum,sum);
+		}
+		System.out.println(maxSum);
+
+    //optimal 
+		int sum=0;
+		for(int i=0;i<k;i++) {
+			int maxSum=sum;
+			for(int j=k;j<arr.length;j++) {
+				sum=sum-arr[j-k]+arr[j];
+			}
+			maxSum=Math.max(maxSum,sum);
+		}
+		System.out.println(sum);
+	}
+
+}
